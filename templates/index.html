@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Ethical Decision Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-container">
+
+    <header class="header">
+        <h1>AI Ethical Decision Support System</h1>
+        <p>Responsible AI • Ethics • Leadership</p>
+    </header>
+
+    <div class="card">
+        <form method="POST">
+            <label>Describe the Ethical Dilemma</label>
+            <textarea name="dilemma" placeholder="Example: An AI system monitors employee activity without clear consent..." required></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label>Leadership Style</label>
+                    <select name="leadership">
+                        <option value="democratic">Democratic</option>
+                        <option value="autocratic">Autocratic</option>
+                        <option value="transformational">Transformational</option>
+                        <option value="laissez-faire">Laissez-faire</option>
+                    </select>
+                </div>
+
+                <button type="submit">Analyze Ethics</button>
+            </div>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="card result-card">
+        <h2>System Output</h2>
+        <div class="result-content">
+            {{ result|safe }}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
